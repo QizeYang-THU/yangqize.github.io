@@ -68,7 +68,7 @@
       "pub.meta3": "Integrated Circuits and Systems 2024 · Co-first author",
       "pub.meta7": "IEEE Circuits and Systems Magazine 2024",
       "pub.bestPaper": "Best Paper",
-      "pub.webpage": "Webpage",
+      "pub.paper": "Paper",
       "pub.code": "Code",
 
       "exp.title1": "Tencent Rhino-Bird Elite Talent Program / Qingyun Plan",
@@ -163,7 +163,7 @@
       "pub.meta3": "《集成电路与系统》2024 · 共同第一作者",
       "pub.meta7": "IEEE 电路与系统杂志 2024",
       "pub.bestPaper": "最佳论文",
-      "pub.webpage": "网页",
+      "pub.paper": "论文",
       "pub.code": "代码",
 
       "exp.title1": "腾讯犀牛鸟精英人才计划 / 青云计划",
@@ -493,14 +493,18 @@
 
     if (heroCard && window.matchMedia("(hover: hover)").matches) {
       heroCard.addEventListener("pointermove", function (event) {
-        var rect = heroCard.getBoundingClientRect();
-        heroCard.style.setProperty("--pointer-x", event.clientX - rect.left + "px");
-        heroCard.style.setProperty("--pointer-y", event.clientY - rect.top + "px");
+        var card = event.currentTarget || heroCard;
+        if (!card) return;
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty("--pointer-x", event.clientX - rect.left + "px");
+        card.style.setProperty("--pointer-y", event.clientY - rect.top + "px");
       });
 
-      heroCard.addEventListener("pointerleave", function () {
-        heroCard.style.setProperty("--pointer-x", "50%");
-        heroCard.style.setProperty("--pointer-y", "50%");
+      heroCard.addEventListener("pointerleave", function (event) {
+        var card = event.currentTarget || heroCard;
+        if (!card) return;
+        card.style.setProperty("--pointer-x", "50%");
+        card.style.setProperty("--pointer-y", "50%");
       });
     }
   }
