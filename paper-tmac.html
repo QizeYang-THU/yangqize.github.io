@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TMAC — Integrated Circuits and Systems 2024</title>
+    <meta name="description" content="Extended page for TMAC: Training-Targeted Mapping and Architecture Co-Exploration for Wafer-Scale Chips." />
+    <meta name="theme-color" content="#070b14" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          var theme = localStorage.getItem("qy-site-theme");
+          var lang = localStorage.getItem("qy-site-language");
+          if (theme === "light" || theme === "dark") {
+            root.dataset.theme = theme;
+            if (theme === "light") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f6f8fc");
+          }
+          if (lang === "zh" || lang === "en") root.lang = lang === "zh" ? "zh-CN" : "en";
+          else if (navigator.language && navigator.language.toLowerCase().indexOf("zh") === 0) root.lang = "zh-CN";
+        } catch (error) { /* use defaults */ }
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body data-page-title="tmac.metaTitle" data-page-description="tmac.metaDescription">
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="ambient" aria-hidden="true"><span class="ambient-blob blob-one"></span><span class="ambient-blob blob-two"></span><span class="ambient-blob blob-three"></span></div>
+
+    <header class="site-header">
+      <nav class="nav-wrap" aria-label="Primary navigation" data-i18n-aria="nav.primary">
+        <a class="brand" href="index.html" aria-label="Home"><span class="brand-mark">QY</span><span class="brand-name">Qize Yang</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation" data-i18n-aria="nav.open"><span></span><span></span><span></span></button>
+        <div class="nav-links" id="primary-nav">
+          <a href="index.html#research" data-i18n="nav.research">Research</a>
+          <a href="index.html#publications" data-i18n="nav.publications">Publications</a>
+          <a href="index.html#experience" data-i18n="nav.experience">Experience</a>
+          <a href="index.html#honors" data-i18n="nav.honors">Honors</a>
+        </div>
+        <div class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="nav.language">
+            <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false">中文</button>
+          </div>
+          <button class="icon-button theme-toggle" type="button" aria-label="Switch to light theme" data-i18n-aria="nav.lightTheme" title="Switch to light theme" data-i18n-title="nav.lightTheme">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="detail-page">
+      <section class="detail-hero">
+        <div class="detail-shell">
+          <a class="back-link" href="index.html#publications"><span aria-hidden="true">←</span><span data-i18n="detail.back">Back to publications</span></a>
+          <div class="detail-badges"><span class="venue">ICS 2024</span><span class="venue venue-accent" data-i18n="tmac.coFirst">Co-first author</span></div>
+          <h1 data-i18n="tmac.title">TMAC: Training-Targeted Mapping and Architecture Co-Exploration</h1>
+          <p class="detail-subtitle" data-i18n="tmac.subtitle">for Wafer-Scale Chips</p>
+          <p class="detail-authors" data-i18n="tmac.authors">Huizheng Wang, Qize Yang et al. · Integrated Circuits and Systems</p>
+          <p class="detail-lead" data-i18n="tmac.lead">An architecture-mapping co-exploration framework that integrates recomputation and flexible tensor partitioning for LLM training on wafer-scale chips.</p>
+          <div class="detail-highlights">
+            <div class="detail-highlight"><strong>OCES</strong><span data-i18n="tmac.metric1">Operator-centric encoding</span></div>
+            <div class="detail-highlight"><strong>02</strong><span data-i18n="tmac.metric2">Recomputation and tensor partition</span></div>
+            <div class="detail-highlight"><strong>WSC</strong><span data-i18n="tmac.metric3">Wafer-scale chip target</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section detail-section">
+        <div class="detail-shell">
+          <div class="section-head reveal"><span class="section-index">01</span><div><p class="section-kicker" data-i18n="detail.abstractKicker">Abstract</p><h2 data-i18n="detail.abstractTitle">Abstract</h2></div></div>
+          <div class="abstract-card reveal"><p data-i18n="tmac.abstract">Transformer-based large language models (LLMs) have made significant strides in the field of artificial intelligence (AI). However, training these LLMs imposes immense demands on computational power and bandwidth for hardware systems. Wafer-scale chips (WSCs) offer a promising solution, yet they struggle with limited on-chip memory and complex tensor partitioning. To fully harness the high-bandwidth, low-latency on-chip interconnect benefits of WSCs and to alleviate the on-chip memory limitations, a specialized mapping and architecture co-exploration method is essential. Despite existing efforts in memory optimization and mapping, current approaches fall short for WSC scenarios. To bridge this gap, we introduce TMAC, an architecture-mapping co-exploration framework that integrates recomputation into the design space, fully exploiting optimization opportunities overlooked by existing works. Further, TMAC takes advantage of the superior on-chip interconnect performance of WSCs by incorporating a more flexible tensor partition scheme. TMAC then introduces a novel operator-centric encoding scheme (OCES) designed to comprehensively describe the mapping space for training LLMs. Unlike previous studies that focus solely on communication volume analysis based on mapping, TMAC explores the design space by evaluating the combined impact of mapping and architecture on training performance. However, fully accounting for these untapped optimization opportunities increases the complexity of the design space. To address this, we streamline the simulation process, reducing the time needed for exploration. Compared to AccPar, Deepspeed and Megatron, TMAC delivers a 3.1×, 2.9×, 1.6× performance gain. In terms of memory usage, TMAC requires 3.6×, 3.1× less memory than AccPar and Deepspeed, respectively and is comparable to Megatron's full recomputation method.</p></div>
+        </div>
+      </section>
+
+      <section class="section detail-section">
+        <div class="detail-shell">
+          <div class="section-head reveal"><span class="section-index">02</span><div><p class="section-kicker" data-i18n="detail.figuresKicker">Key figures</p><h2 data-i18n="detail.figuresTitle">Key Figures</h2><p class="section-lead" data-i18n="tmac.figuresLead">Selected conceptual figures from the paper, covering the WSC architecture, framework overview, and operator-centric encoding.</p></div></div>
+          <div class="figure-grid">
+            <figure class="figure-card reveal"><div class="figure-frame"><img src="assets/figures/tmac-fig2.jpg" data-i18n-alt="tmac.fig2.alt" alt="Wafer-scale chip architecture" loading="lazy" /></div><figcaption><span class="figure-index">01</span><span data-i18n="tmac.fig2.caption">The overall architecture of wafer-scale chips.</span></figcaption></figure>
+            <figure class="figure-card reveal"><div class="figure-frame"><img src="assets/figures/tmac-fig4.jpg" data-i18n-alt="tmac.fig4.alt" alt="TMAC framework block diagram" loading="lazy" /></div><figcaption><span class="figure-index">02</span><span data-i18n="tmac.fig4.caption">The high-level block diagram of the TMAC framework.</span></figcaption></figure>
+            <figure class="figure-card reveal"><div class="figure-frame"><img src="assets/figures/tmac-fig5.jpg" data-i18n-alt="tmac.fig5.alt" alt="Operator-centric encoding scheme" loading="lazy" /></div><figcaption><span class="figure-index">03</span><span data-i18n="tmac.fig5.caption">Operator-centric encoding scheme: from the forward operator graph to physical mapping.</span></figcaption></figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span data-i18n="footer.updated">Last updated: December 2026</span><span class="footer-divider" aria-hidden="true"></span><a href="index.html#publications"><span data-i18n="detail.back">Back to publications</span> <span aria-hidden="true">↗</span></a></footer>
+    <button class="to-top" type="button" aria-label="Back to top" title="Back to top" data-i18n-aria="footer.toTop" data-i18n-title="footer.toTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"></path></svg></button>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
