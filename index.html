@@ -1,134 +1,444 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Qize Yang</title>
+    <title>Qize Yang — Efficient AI Systems</title>
     <meta
       name="description"
-      content="Qize Yang, PhD student at Tsinghua University, working on AI systems, wafer-scale computing, and LLM inference."
+      content="Qize Yang, PhD student at Tsinghua University, working on efficient AI systems, wafer-scale computing, and LLM training and inference."
     />
+    <meta name="theme-color" content="#070b14" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          var theme = localStorage.getItem("qy-site-theme");
+          var lang = localStorage.getItem("qy-site-language");
+          if (theme === "light" || theme === "dark") {
+            root.dataset.theme = theme;
+            if (theme === "light") {
+              document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f6f8fc");
+            }
+          }
+          if (lang === "zh" || lang === "en") {
+            root.lang = lang === "zh" ? "zh-CN" : "en";
+          } else if (navigator.language && navigator.language.toLowerCase().indexOf("zh") === 0) {
+            root.lang = "zh-CN";
+          }
+        } catch (error) {
+          /* Fall back to defaults when storage is unavailable. */
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <main class="page">
-      <header class="masthead">
-        <div>
-          <h1>Qize Yang</h1>
-          <p>PhD student, School of Integrated Circuits, Tsinghua University</p>
-          <p>ThinkerLab, advised by Prof. Shouyi Yin and Prof. Yang Hu</p>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-blob blob-one"></span>
+      <span class="ambient-blob blob-two"></span>
+      <span class="ambient-blob blob-three"></span>
+    </div>
+
+    <header class="site-header">
+      <nav class="nav-wrap" aria-label="Primary navigation" data-i18n-aria="nav.primary">
+        <a class="brand" href="#top" aria-label="Back to top">
+          <span class="brand-mark">QY</span>
+          <span class="brand-name">Qize Yang</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation"
+          data-i18n-aria="nav.open"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-links" id="primary-nav">
+          <a href="#research" data-i18n="nav.research">Research</a>
+          <a href="#publications" data-i18n="nav.publications">Publications</a>
+          <a href="#experience" data-i18n="nav.experience">Experience</a>
+          <a href="#honors" data-i18n="nav.honors">Honors</a>
         </div>
-        <nav aria-label="Primary navigation">
-          <a href="#research">Research</a>
-          <a href="#publications">Publications</a>
-          <a href="#experience">Experience</a>
-          <a href="#honors">Honors</a>
-        </nav>
-      </header>
 
-      <section class="intro">
-        <div>
-          <p>
-            I am a PhD student at Tsinghua University working on efficient AI systems.
-            My research focuses on LLM training and inference systems, wafer-scale
-            computing, communication optimization, and architecture-system co-design.
-          </p>
-          <p>
-            I am interested in understanding how workload characteristics, memory hierarchy,
-            interconnect design, and scheduling decisions affect end-to-end system efficiency.
-          </p>
-          <p class="links">
-            <a href="mailto:yqz23@mails.tsinghua.edu.cn">Email</a>
-            <span>/</span>
-            <a href="#publications">Publications</a>
-          </p>
+        <div class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="nav.language">
+            <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false">中文</button>
+          </div>
+
+          <button
+            class="icon-button theme-toggle"
+            type="button"
+            aria-label="Switch to light theme"
+            data-i18n-aria="nav.lightTheme"
+            title="Switch to light theme"
+            data-i18n-title="nav.lightTheme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-name">
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.eyebrow">Efficient AI Systems · Tsinghua University</span>
+            </p>
+
+            <h1 id="hero-name">Qize Yang</h1>
+
+            <p class="hero-role" data-i18n="hero.role">PhD student, School of Integrated Circuits, Tsinghua University</p>
+            <p class="hero-advisor" data-i18n="hero.advisor">ThinkerLab, advised by Prof. Shouyi Yin and Prof. Yang Hu</p>
+
+            <p class="hero-intro" data-i18n="hero.intro">
+              I am a PhD student at Tsinghua University working on efficient AI systems. My research focuses on LLM training and inference systems, wafer-scale computing, communication optimization, and architecture-system co-design.
+            </p>
+            <p class="hero-intro hero-intro-secondary" data-i18n="hero.intro2">
+              I am interested in understanding how workload characteristics, memory hierarchy, interconnect design, and scheduling decisions affect end-to-end system efficiency.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="mailto:yqz23@mails.tsinghua.edu.cn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"></path><path d="m4 7 8 6 8-6"></path></svg>
+                <span data-i18n="hero.email">Email me</span>
+              </a>
+              <a class="button button-secondary" href="#publications">
+                <span data-i18n="hero.publications">View publications</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button
+                class="icon-button copy-email"
+                type="button"
+                aria-label="Copy email address"
+                title="Copy email address"
+                data-i18n-aria="hero.copyEmail"
+                data-i18n-title="hero.copyEmail"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"></path></svg>
+              </button>
+            </div>
+
+          </div>
+
+          <aside
+            class="hero-card reveal"
+            aria-label="Research focus card"
+            data-i18n-aria="hero.cardLabel"
+          >
+            <div class="card-topline">
+              <span class="card-live"><span aria-hidden="true"></span><span data-i18n="hero.cardStatus">Research focus</span></span>
+              <span class="card-code">THU · 2026</span>
+            </div>
+
+            <div class="orbit" aria-hidden="true">
+              <span class="orbit-ring ring-one"></span>
+              <span class="orbit-ring ring-two"></span>
+              <span class="orbit-ring ring-three"></span>
+              <span class="orbit-dot dot-one"></span>
+              <span class="orbit-dot dot-two"></span>
+              <div class="monogram"><span>QY</span></div>
+            </div>
+
+            <div class="card-bottom">
+              <p class="card-quote" data-i18n="hero.cardQuote">Building faster systems for larger models.</p>
+              <p class="card-label" data-i18n="hero.cardLabelSmall">Focus areas</p>
+              <ul class="focus-tags">
+                <li data-i18n="hero.tag1">LLM Systems</li>
+                <li data-i18n="hero.tag2">Wafer-Scale</li>
+                <li data-i18n="hero.tag3">Collectives</li>
+                <li data-i18n="hero.tag4">Co-Design</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+
+        <a class="scroll-cue" href="#news" aria-label="Scroll to recent news" data-i18n-aria="hero.scroll">
+          <span data-i18n="hero.scroll">Recent news</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6"></path></svg>
+        </a>
+      </section>
+
+      <section id="news" class="section">
+        <div class="section-head reveal">
+          <span class="section-index">01</span>
+          <div>
+            <p class="section-kicker" data-i18n="section.newsKicker">What's new</p>
+            <h2 data-i18n="section.news">Recent News</h2>
+            <p class="section-lead" data-i18n="section.newsLead">A quick look at the latest milestones.</p>
+          </div>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card news-card-featured reveal">
+            <span class="year-badge">2026</span>
+            <p data-i18n="news.item1">Two HPCA 2026 papers on wafer-scale expert-parallel inference and physical-aware tensor partition mapping.</p>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="news-card reveal">
+            <span class="year-badge">2025</span>
+            <p data-i18n="news.item2">Received CCF/ACM APPT Best Paper Award for segmentation-aware collective optimization.</p>
+          </article>
+          <article class="news-card reveal">
+            <span class="year-badge">2025</span>
+            <p data-i18n="news.item3">First-author ISCA 2025 paper on physical/logical topology co-design for network on wafer.</p>
+          </article>
         </div>
       </section>
 
-      <section id="news">
-        <h2>Recent News</h2>
-        <ul>
-          <li><strong>2026:</strong> HPCA 2026 papers on wafer-scale expert-parallel inference and physical-aware tensor partition mapping.</li>
-          <li><strong>2025:</strong> Received CCF/ACM APPT Best Paper Award for segmentation-aware collective optimization.</li>
-          <li><strong>2025:</strong> First-author ISCA paper on physical/logical topology co-design for network on wafer.</li>
-        </ul>
+      <section id="research" class="section">
+        <div class="section-head reveal">
+          <span class="section-index">02</span>
+          <div>
+            <p class="section-kicker" data-i18n="section.researchKicker">Directions</p>
+            <h2 data-i18n="section.research">Research Interests</h2>
+            <p class="section-lead" data-i18n="section.researchLead">I work at the boundary of architecture and systems, where hardware constraints meet model workloads.</p>
+          </div>
+        </div>
+
+        <div class="research-grid">
+          <article class="research-card reveal">
+            <span class="research-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"></path></svg>
+            </span>
+            <h3 data-i18n="research.title1">LLM Systems</h3>
+            <p data-i18n="research.desc1">Efficient training and inference for ever-growing language models.</p>
+          </article>
+          <article class="research-card reveal">
+            <span class="research-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg>
+            </span>
+            <h3 data-i18n="research.title2">Wafer-Scale Computing</h3>
+            <p data-i18n="research.desc2">Architecture, memory hierarchy, and network-on-wafer co-design.</p>
+          </article>
+          <article class="research-card reveal">
+            <span class="research-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="m8.5 10.5 7-3m-7 6 7 3"></path></svg>
+            </span>
+            <h3 data-i18n="research.title3">Communication</h3>
+            <p data-i18n="research.desc3">Collectives, topology-aware mapping, and interconnect efficiency.</p>
+          </article>
+          <article class="research-card reveal">
+            <span class="research-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5Z"></path><path d="m3 13 9 5 9-5M3 18l9 5 9-5"></path></svg>
+            </span>
+            <h3 data-i18n="research.title4">Architecture Co-Design</h3>
+            <p data-i18n="research.desc4">Scheduling, mapping, and tensor partitioning driven by workload traits.</p>
+          </article>
+        </div>
       </section>
 
-      <section id="research">
-        <h2>Research Interests</h2>
-        <ul>
-          <li>LLM training and inference systems</li>
-          <li>Wafer-scale computing and network-on-wafer design</li>
-          <li>Communication optimization, collective communication, and topology co-design</li>
-          <li>Architecture-aware scheduling, mapping, and tensor partitioning</li>
-        </ul>
-      </section>
+      <section id="publications" class="section">
+        <div class="section-head reveal">
+          <span class="section-index">03</span>
+          <div>
+            <p class="section-kicker" data-i18n="section.publicationsKicker">Selected work</p>
+            <h2 data-i18n="section.publications">Selected Publications</h2>
+            <p class="section-lead" data-i18n="section.publicationsLead">A selection of recent papers. Paper titles are kept in their original academic form.</p>
+          </div>
+        </div>
 
-      <section id="publications">
-        <h2>Selected Publications</h2>
-        <ol class="publications">
-          <li>
-            <p><strong>PD Constraint-aware Physical/Logical Topology Co-Design for Network on Wafer.</strong></p>
-            <p>Qize Yang et al. ISCA 2025. First author. <a href="https://doi.org/10.1145/3695053.3731045">DOI</a></p>
+        <ol class="publication-list">
+          <li class="publication-item reveal">
+            <span class="pub-number">01</span>
+            <div class="pub-body">
+              <h3>PD Constraint-aware Physical/Logical Topology Co-Design for Network on Wafer.</h3>
+              <p class="pub-meta"><span data-i18n="pub.meta1">Qize Yang et al. · First author</span></p>
+            </div>
+            <div class="pub-side">
+              <span class="venue">ISCA 2025</span>
+              <a class="pub-link" href="https://dl.acm.org/doi/10.1145/3695053.3731045" target="_blank" rel="noreferrer"><span data-i18n="pub.webpage">Webpage</span> <span aria-hidden="true">↗</span></a>
+              <a class="pub-link" href="https://doi.org/10.1145/3695053.3731045" target="_blank" rel="noreferrer">DOI <span aria-hidden="true">↗</span></a>
+            </div>
           </li>
-          <li>
-            <p><strong>Segmentation-Aware Optimization of Collective for Waferscale Chips.</strong></p>
-            <p>Qize Yang et al. CCF/ACM APPT 2025. First author. Best Paper Award.</p>
+
+          <li class="publication-item reveal">
+            <span class="pub-number">02</span>
+            <div class="pub-body">
+              <h3>Segmentation-Aware Optimization of Collective for Waferscale Chips.</h3>
+              <p class="pub-meta"><span data-i18n="pub.meta2">Qize Yang et al. · First author · Best Paper Award</span></p>
+            </div>
+            <div class="pub-side">
+              <span class="venue">APPT 2025</span>
+              <span class="venue venue-accent" data-i18n="pub.bestPaper">Best Paper</span>
+              <a class="pub-link" href="https://link.springer.com/chapter/10.1007/978-981-95-1021-4_3" target="_blank" rel="noreferrer"><span data-i18n="pub.webpage">Webpage</span> <span aria-hidden="true">↗</span></a>
+            </div>
           </li>
-          <li>
-            <p><strong>TMAC: Training-targeted Mapping and Architecture Co-exploration for Wafer-scale Chips.</strong></p>
-            <p>Qize Yang et al. IEEE ICAS 2024. Co-first author.</p>
+
+          <li class="publication-item reveal">
+            <span class="pub-number">03</span>
+            <div class="pub-body">
+              <h3>TMAC: Training-targeted Mapping and Architecture Co-exploration for Wafer-scale Chips.</h3>
+              <p class="pub-meta"><span data-i18n="pub.meta3">Qize Yang et al. · Co-first author</span></p>
+            </div>
+            <div class="pub-side">
+              <span class="venue">ICS 2024</span>
+              <a class="pub-link" href="https://ieeexplore.ieee.org/document/10787435" target="_blank" rel="noreferrer"><span data-i18n="pub.webpage">Webpage</span> <span aria-hidden="true">↗</span></a>
+            </div>
           </li>
-          <li>
-            <p><strong>MoEntwine: Unleashing the Potential of Wafer-scale Chips for Large-scale Expert Parallel Inference.</strong></p>
-            <p>HPCA 2026.</p>
+
+          <li class="publication-item reveal">
+            <span class="pub-number">04</span>
+            <div class="pub-body">
+              <h3>MoEntwine: Unleashing the Potential of Wafer-scale Chips for Large-scale Expert Parallel Inference.</h3>
+              <p class="pub-meta">HPCA 2026</p>
+            </div>
+            <div class="pub-side">
+              <span class="venue">HPCA 2026</span>
+              <a class="pub-link" href="https://arxiv.org/abs/2510.25258" target="_blank" rel="noreferrer"><span data-i18n="pub.webpage">Webpage</span> <span aria-hidden="true">↗</span></a>
+            </div>
           </li>
-          <li>
-            <p><strong>TEMP: A Memory Efficient Physical-aware Tensor Partition-Mapping Framework on Wafer-scale Chips.</strong></p>
-            <p>HPCA 2026.</p>
+
+          <li class="publication-item reveal">
+            <span class="pub-number">05</span>
+            <div class="pub-body">
+              <h3>TEMP: A Memory Efficient Physical-aware Tensor Partition-Mapping Framework on Wafer-scale Chips.</h3>
+              <p class="pub-meta">HPCA 2026</p>
+            </div>
+            <div class="pub-side">
+              <span class="venue">HPCA 2026</span>
+              <a class="pub-link" href="https://arxiv.org/abs/2512.14256" target="_blank" rel="noreferrer"><span data-i18n="pub.webpage">Webpage</span> <span aria-hidden="true">↗</span></a>
+            </div>
           </li>
-          <li>
-            <p><strong>SOFA: A Compute-Memory Optimized Sparsity Accelerator via Cross-Stage Coordinated Tiling.</strong></p>
-            <p>MICRO 2024. <a href="https://doi.org/10.1109/MICRO61859.2024.00093">DOI</a></p>
+
+          <li class="publication-item reveal">
+            <span class="pub-number">06</span>
+            <div class="pub-body">
+              <h3>SOFA: A Compute-Memory Optimized Sparsity Accelerator via Cross-Stage Coordinated Tiling.</h3>
+              <p class="pub-meta">MICRO 2024</p>
+            </div>
+            <div class="pub-side">
+              <span class="venue">MICRO 2024</span>
+              <a class="pub-link" href="https://ieeexplore.ieee.org/document/10764509" target="_blank" rel="noreferrer"><span data-i18n="pub.webpage">Webpage</span> <span aria-hidden="true">↗</span></a>
+              <a class="pub-link" href="https://arxiv.org/abs/2407.10416" target="_blank" rel="noreferrer">arXiv <span aria-hidden="true">↗</span></a>
+              <a class="pub-link" href="https://doi.org/10.1109/MICRO61859.2024.00093" target="_blank" rel="noreferrer">DOI <span aria-hidden="true">↗</span></a>
+            </div>
           </li>
-          <li>
-            <p><strong>Wafer-Scale Computing: Advancements, Challenges, and Future Perspectives.</strong></p>
-            <p>IEEE Circuits and Systems Magazine 2024. <a href="https://doi.org/10.1109/MCAS.2024.3349669">DOI</a></p>
+
+          <li class="publication-item reveal">
+            <span class="pub-number">07</span>
+            <div class="pub-body">
+              <h3>Wafer-Scale Computing: Advancements, Challenges, and Future Perspectives.</h3>
+              <p class="pub-meta" data-i18n="pub.meta7">IEEE Circuits and Systems Magazine 2024</p>
+            </div>
+            <div class="pub-side">
+              <span class="venue">IEEE CAS Mag.</span>
+              <a class="pub-link" href="https://ieeexplore.ieee.org/document/10477967" target="_blank" rel="noreferrer"><span data-i18n="pub.webpage">Webpage</span> <span aria-hidden="true">↗</span></a>
+              <a class="pub-link" href="https://arxiv.org/abs/2310.09568" target="_blank" rel="noreferrer">arXiv <span aria-hidden="true">↗</span></a>
+              <a class="pub-link" href="https://doi.org/10.1109/MCAS.2024.3349669" target="_blank" rel="noreferrer">DOI <span aria-hidden="true">↗</span></a>
+            </div>
           </li>
-          <li>
-            <p><strong>PALM: An Efficient Performance Simulator for Tiled Accelerators with Large-Scale Model Training.</strong></p>
-            <p>arXiv 2024. <a href="https://arxiv.org/abs/2406.03868">arXiv</a> / <a href="https://github.com/fangjh21/PALM">Code</a></p>
+
+          <li class="publication-item reveal">
+            <span class="pub-number">08</span>
+            <div class="pub-body">
+              <h3>PALM: An Efficient Performance Simulator for Tiled Accelerators with Large-Scale Model Training.</h3>
+              <p class="pub-meta">arXiv 2024</p>
+            </div>
+            <div class="pub-side">
+              <span class="venue">arXiv</span>
+              <a class="pub-link" href="https://arxiv.org/abs/2406.03868" target="_blank" rel="noreferrer"><span data-i18n="pub.webpage">Webpage</span> <span aria-hidden="true">↗</span></a>
+              <a class="pub-link" href="https://github.com/fangjh21/PALM" target="_blank" rel="noreferrer"><span data-i18n="pub.code">Code</span> <span aria-hidden="true">↗</span></a>
+            </div>
           </li>
         </ol>
       </section>
 
-      <section id="experience">
-        <h2>Experience and Projects</h2>
-        <ul>
-          <li><strong>2026 - Present:</strong> Tencent Rhino-Bird Elite Talent Program / Qingyun Plan, AI infrastructure.</li>
-          <li><strong>2025 - 2026:</strong> Tencent Rhino-Bird Research Project, GPU Scale-Up network protocol stack.</li>
-          <li><strong>2025 - Present:</strong> National Science and Technology Major Project on wafer-scale AI chip architecture.</li>
-          <li><strong>2025:</strong> ChangXin Memory Technologies Design AI project, AI agent for analog circuit design.</li>
-          <li><strong>2024 - 2025:</strong> Huawei Terminal BG, XY-serve inference framework optimization.</li>
-        </ul>
+      <section id="experience" class="section">
+        <div class="section-head reveal">
+          <span class="section-index">04</span>
+          <div>
+            <p class="section-kicker" data-i18n="section.experienceKicker">Journey</p>
+            <h2 data-i18n="section.experience">Experience &amp; Projects</h2>
+            <p class="section-lead" data-i18n="section.experienceLead">Research collaborations and industry projects that shape my perspective.</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <span class="timeline-year">2026 — Present</span>
+            <h3 data-i18n="exp.title1">Tencent Rhino-Bird Elite Talent Program / Qingyun Plan</h3>
+            <p data-i18n="exp.desc1">AI infrastructure.</p>
+          </article>
+          <article class="timeline-item reveal">
+            <span class="timeline-year">2025 — 2026</span>
+            <h3 data-i18n="exp.title2">Tencent Rhino-Bird Research Project</h3>
+            <p data-i18n="exp.desc2">GPU Scale-Up network protocol stack.</p>
+          </article>
+          <article class="timeline-item reveal">
+            <span class="timeline-year">2025 — Present</span>
+            <h3 data-i18n="exp.title3">National Science and Technology Major Project</h3>
+            <p data-i18n="exp.desc3">Wafer-scale AI chip architecture.</p>
+          </article>
+          <article class="timeline-item reveal">
+            <span class="timeline-year">2025</span>
+            <h3 data-i18n="exp.title4">ChangXin Memory Technologies Design AI Project</h3>
+            <p data-i18n="exp.desc4">AI agent for analog circuit design.</p>
+          </article>
+          <article class="timeline-item reveal">
+            <span class="timeline-year">2024 — 2025</span>
+            <h3 data-i18n="exp.title5">Huawei Terminal BG</h3>
+            <p data-i18n="exp.desc5">XY-serve inference framework optimization.</p>
+          </article>
+        </div>
       </section>
 
-      <section id="honors">
-        <h2>Honors</h2>
-        <ul>
-          <li>National Scholarship for Graduate Students, 2025</li>
-          <li>CCF/ACM APPT Best Paper Award, 2025</li>
-          <li>Tsinghua Graduate Social Practice Excellence Scholarship, 2025</li>
-          <li>CCF ChinaSys Top-Conference Paper Forum Invited Speaker, 2025</li>
-          <li>Tsinghua Friend - CXMT Talent Scholarship, 2024</li>
-          <li>Beijing Outstanding Graduate, 2023</li>
-        </ul>
-      </section>
+      <section id="honors" class="section">
+        <div class="section-head reveal">
+          <span class="section-index">05</span>
+          <div>
+            <p class="section-kicker" data-i18n="section.honorsKicker">Recognition</p>
+            <h2 data-i18n="section.honors">Honors</h2>
+            <p class="section-lead" data-i18n="section.honorsLead">A few recognitions from the journey so far.</p>
+          </div>
+        </div>
 
-      <footer>
-        <span>Last updated: June 2026</span>
-        <a href="https://deerflow.tech" target="_blank" rel="noreferrer">Created By Deerflow</a>
-      </footer>
+        <div class="honors-grid">
+          <article class="honor-card reveal"><span class="honor-mark" aria-hidden="true">✦</span><div><h3 data-i18n="honor.item1">National Scholarship for Graduate Students</h3><span>2025</span></div></article>
+          <article class="honor-card reveal"><span class="honor-mark" aria-hidden="true">✦</span><div><h3 data-i18n="honor.item2">CCF/ACM APPT Best Paper Award</h3><span>2025</span></div></article>
+          <article class="honor-card reveal"><span class="honor-mark" aria-hidden="true">✦</span><div><h3 data-i18n="honor.item3">Tsinghua Graduate Social Practice Excellence Scholarship</h3><span>2025</span></div></article>
+          <article class="honor-card reveal"><span class="honor-mark" aria-hidden="true">✦</span><div><h3 data-i18n="honor.item4">CCF ChinaSys Top-Conference Paper Forum Invited Speaker</h3><span>2025</span></div></article>
+          <article class="honor-card reveal"><span class="honor-mark" aria-hidden="true">✦</span><div><h3 data-i18n="honor.item5">Tsinghua Friend – CXMT Talent Scholarship</h3><span>2024</span></div></article>
+          <article class="honor-card reveal"><span class="honor-mark" aria-hidden="true">✦</span><div><h3 data-i18n="honor.item6">Beijing Outstanding Graduate</h3><span>2023</span></div></article>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <span data-i18n="footer.updated">Last updated: December 2026</span>
+      <span class="footer-divider" aria-hidden="true"></span>
+      <a href="https://deerflow.tech" target="_blank" rel="noreferrer"><span data-i18n="footer.credit">Created by Deerflow</span> <span aria-hidden="true">↗</span></a>
+    </footer>
+
+    <button
+      class="to-top"
+      type="button"
+      aria-label="Back to top"
+      title="Back to top"
+      data-i18n-aria="footer.toTop"
+      data-i18n-title="footer.toTop"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"></path></svg>
+    </button>
+
+    <div class="toast" role="status" aria-live="polite"></div>
   </body>
 </html>
