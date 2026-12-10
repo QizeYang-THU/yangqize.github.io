@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mesh-Rail — HPCA 2027</title>
+    <meta
+      name="description"
+      content="Extended page for Towards Extreme Token/$ Optimized Training System, A Wafer-Scale Exploration, accepted at HPCA 2027."
+    />
+    <meta name="theme-color" content="#070b14" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          var theme = localStorage.getItem("qy-site-theme");
+          var lang = localStorage.getItem("qy-site-language");
+          if (theme === "light" || theme === "dark") {
+            root.dataset.theme = theme;
+            if (theme === "light") {
+              document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f6f8fc");
+            }
+          }
+          if (lang === "zh" || lang === "en") {
+            root.lang = lang === "zh" ? "zh-CN" : "en";
+          } else if (navigator.language && navigator.language.toLowerCase().indexOf("zh") === 0) {
+            root.lang = "zh-CN";
+          }
+        } catch (error) {
+          /* Fall back to defaults when storage is unavailable. */
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body data-page-title="detail.metaTitle" data-page-description="detail.metaDescription">
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-blob blob-one"></span>
+      <span class="ambient-blob blob-two"></span>
+      <span class="ambient-blob blob-three"></span>
+    </div>
+
+    <header class="site-header">
+      <nav class="nav-wrap" aria-label="Primary navigation" data-i18n-aria="nav.primary">
+        <a class="brand" href="index.html" aria-label="Home">
+          <span class="brand-mark">QY</span>
+          <span class="brand-name">Qize Yang</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation"
+          data-i18n-aria="nav.open"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-links" id="primary-nav">
+          <a href="index.html#research" data-i18n="nav.research">Research</a>
+          <a href="index.html#publications" data-i18n="nav.publications">Publications</a>
+          <a href="index.html#experience" data-i18n="nav.experience">Experience</a>
+          <a href="index.html#honors" data-i18n="nav.honors">Honors</a>
+        </div>
+
+        <div class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="nav.language">
+            <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false">中文</button>
+          </div>
+
+          <button
+            class="icon-button theme-toggle"
+            type="button"
+            aria-label="Switch to light theme"
+            data-i18n-aria="nav.lightTheme"
+            title="Switch to light theme"
+            data-i18n-title="nav.lightTheme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="detail-page">
+      <section class="detail-hero">
+        <div class="detail-shell">
+          <a class="back-link" href="index.html#publications">
+            <span aria-hidden="true">←</span>
+            <span data-i18n="detail.back">Back to publications</span>
+          </a>
+
+          <div class="detail-badges">
+            <span class="venue">HPCA 2027</span>
+            <span class="venue venue-accent" data-i18n="detail.firstAuthor">First author</span>
+          </div>
+
+          <h1 data-i18n="detail.title">Towards Extreme Token/$ Optimized Training System</h1>
+          <p class="detail-subtitle" data-i18n="detail.subtitle">A Wafer-Scale Exploration</p>
+          <p class="detail-authors" data-i18n="detail.authors">Qize Yang et al. · Tsinghua University</p>
+
+          <p class="detail-lead" data-i18n="detail.lead">
+            Mesh-Rail is a Token/$-driven, bottom-up design for wafer-scale LLM training systems, covering compute architecture, inter-wafer network, and wafer-edge IO allocation.
+          </p>
+
+          <div class="detail-highlights">
+            <div class="detail-highlight">
+              <strong>2.77×</strong>
+              <span data-i18n="detail.metric1">Token/$ over GPU Clos</span>
+            </div>
+            <div class="detail-highlight">
+              <strong>2.09×</strong>
+              <span data-i18n="detail.metric2">Token/$ over RailX</span>
+            </div>
+            <div class="detail-highlight">
+              <strong>03</strong>
+              <span data-i18n="detail.metric3">System scales evaluated</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section detail-section">
+        <div class="detail-shell">
+          <div class="section-head reveal">
+            <span class="section-index">01</span>
+            <div>
+              <p class="section-kicker" data-i18n="detail.abstractKicker">Abstract</p>
+              <h2 data-i18n="detail.abstractTitle">Abstract</h2>
+            </div>
+          </div>
+
+          <div class="abstract-card reveal">
+            <p data-i18n="detail.abstract">
+              The efficiency of large language model (LLM) training at scale depends not only on training throughput but also on the infrastructure cost required to achieve it. At system scale, wafer-scale chips (WSCs) offer a promising path to simultaneously improve training throughput and reduce infrastructure cost through dense integration and high-bandwidth, switchless on-wafer fabrics. However, simply replacing graphics processing unit (GPU) nodes with WSCs leaves much of their Token/$ potential unrealized. We present Mesh-Rail, a Token/$-driven, bottom-up design for wafer-scale LLM training systems. Using fine-grained performance and WSC models, Mesh-Rail first develops the WSC compute architecture by balancing intra-wafer tensor parallelism (TP), compute-die size, memory capacity, die-to-die (D2D) bandwidth, and cost. It then proposes the inter-wafer network from the resulting off-wafer traffic. With most TP traffic localized within the wafer, Mesh-Rail employs a cost-efficient direct-connect scale-up topology while a 2D rail-only scale-out network supports data-parallel (DP) synchronization. Mesh-Rail further allocates the shared wafer-edge input/output (IO) bandwidth by balancing exposed communication time against marginal network cost. Across the evaluated LLM workloads and the three system scales, Mesh-Rail achieves average Token/$ gains of 2.77× over GPU Clos and 2.09× over RailX, the state-of-the-art wafer-scale system architecture.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section detail-section">
+        <div class="detail-shell">
+          <div class="section-head reveal">
+            <span class="section-index">02</span>
+            <div>
+              <p class="section-kicker" data-i18n="detail.figuresKicker">Key figures</p>
+              <h2 data-i18n="detail.figuresTitle">Key Figures</h2>
+              <p class="section-lead" data-i18n="detail.figuresLead">Selected figures from the paper, covering motivation, architecture design, and end-to-end evaluation.</p>
+            </div>
+          </div>
+
+          <div class="figure-grid">
+            <figure class="figure-card reveal">
+              <div class="figure-frame">
+                <img src="assets/figures/intro-moti.jpg" data-i18n-alt="detail.fig1.alt" alt="Bottom-up design flow from compute architecture to network architecture" loading="lazy" />
+              </div>
+              <figcaption>
+                <span class="figure-index">01</span>
+                <span data-i18n="detail.fig1.caption">Bottom-up design process from compute architecture to network architecture for a Token/$-optimal wafer-scale system.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="figure-card reveal">
+              <div class="figure-frame">
+                <img src="assets/figures/comp-arch.jpg" data-i18n-alt="detail.fig2.alt" alt="Compute-die area and sensitivity study" loading="lazy" />
+              </div>
+              <figcaption>
+                <span class="figure-index">02</span>
+                <span data-i18n="detail.fig2.caption">Smaller dies are not optimal because of compute-memory imbalance and higher integration and packaging cost; the figure also shows sensitivity to HBM stack size, assembly yield, and die yield.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="figure-card reveal">
+              <div class="figure-frame">
+                <img src="assets/figures/meshrail.jpg" data-i18n-alt="detail.fig3.alt" alt="Mesh-Rail architecture overview" loading="lazy" />
+              </div>
+              <figcaption>
+                <span class="figure-index">03</span>
+                <span data-i18n="detail.fig3.caption">Overview of the Mesh-Rail architecture: direct-connect scale-up within wafers and rail-only scale-out across wafers.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="figure-card reveal">
+              <div class="figure-frame">
+                <img src="assets/figures/tco-gain.jpg" data-i18n-alt="detail.fig4.alt" alt="TCO and Token/$ gains of different systems" loading="lazy" />
+              </div>
+              <figcaption>
+                <span class="figure-index">04</span>
+                <span data-i18n="detail.fig4.caption">TCO and Token/$ of different systems, with a breakdown of Mesh-Rail's Token/$ gain over GPU Clos.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span data-i18n="footer.updated">Last updated: December 2026</span>
+      <span class="footer-divider" aria-hidden="true"></span>
+      <a href="index.html#publications"><span data-i18n="detail.back">Back to publications</span> <span aria-hidden="true">↗</span></a>
+    </footer>
+
+    <button
+      class="to-top"
+      type="button"
+      aria-label="Back to top"
+      title="Back to top"
+      data-i18n-aria="footer.toTop"
+      data-i18n-title="footer.toTop"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"></path></svg>
+    </button>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

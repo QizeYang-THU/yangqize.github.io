@@ -1333,6 +1333,16 @@ html.js .reveal.is-visible {
 
   .nav-wrap {
     padding: 10px 16px;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .nav-toggle {
+    margin-left: 0;
+  }
+
+  .nav-actions {
+    margin-left: auto;
   }
 
   .nav-links {
@@ -1433,5 +1443,228 @@ html.js .reveal.is-visible {
   html.js .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+.detail-shell {
+  width: min(1000px, 100%);
+  margin: 0 auto;
+}
+
+.detail-hero {
+  padding: 72px 24px 64px;
+  border-bottom: 1px solid var(--line);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 30px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.back-link:hover {
+  color: var(--accent);
+  transform: translateX(-3px);
+}
+
+.detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.detail-hero h1 {
+  max-width: 900px;
+  margin: 0 0 10px;
+  font-size: clamp(2.4rem, 5.2vw, 4.3rem);
+  font-weight: 760;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.detail-subtitle {
+  margin: 0 0 16px;
+  color: var(--muted-strong);
+  font-size: 1.24rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.detail-authors {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.detail-lead {
+  max-width: 780px;
+  margin: 24px 0 0;
+  color: var(--muted-strong);
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+
+.detail-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 780px;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.detail-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-highlight strong {
+  font-size: 1.7rem;
+  font-weight: 740;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.detail-highlight span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.detail-section {
+  padding-top: 68px;
+  padding-bottom: 68px;
+}
+
+.abstract-card {
+  padding: 28px 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.abstract-card p {
+  margin: 0;
+  color: var(--muted-strong);
+  font-size: 1rem;
+  line-height: 1.95;
+}
+
+.figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.figure-card {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.figure-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.figure-frame {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.figure-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.figure-card figcaption {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.figure-index {
+  flex-shrink: 0;
+  padding-top: 2px;
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+@media (max-width: 820px) {
+  .detail-hero {
+    padding-top: 52px;
+  }
+
+  .detail-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .figure-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .detail-hero {
+    padding: 40px 16px 48px;
+  }
+
+  .detail-hero h1 {
+    font-size: clamp(2rem, 9.5vw, 2.7rem);
+    overflow-wrap: anywhere;
+  }
+
+  .detail-lead,
+  .abstract-card p,
+  .figure-card figcaption {
+    overflow-wrap: anywhere;
+  }
+
+  .detail-section {
+    padding: 52px 16px;
+  }
+
+  .detail-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .abstract-card {
+    padding: 22px 20px;
+  }
+
+  .figure-frame {
+    padding: 8px;
   }
 }

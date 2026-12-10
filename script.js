@@ -89,6 +89,35 @@
       "honor.item5": "Tsinghua Friend – CXMT Talent Scholarship",
       "honor.item6": "Beijing Outstanding Graduate",
 
+      "pub.meta9": "Qize Yang et al. · First author",
+      "pub.detail": "Details",
+
+      "detail.metaTitle": "Mesh-Rail — HPCA 2027 | Qize Yang",
+      "detail.metaDescription": "Extended page for Towards Extreme Token/$ Optimized Training System, A Wafer-Scale Exploration, accepted at HPCA 2027.",
+      "detail.back": "Back to publications",
+      "detail.firstAuthor": "First author",
+      "detail.title": "Towards Extreme Token/$ Optimized Training System",
+      "detail.subtitle": "A Wafer-Scale Exploration",
+      "detail.authors": "Qize Yang et al. · Tsinghua University",
+      "detail.lead": "Mesh-Rail is a Token/$-driven, bottom-up design for wafer-scale LLM training systems, covering compute architecture, inter-wafer network, and wafer-edge IO allocation.",
+      "detail.metric1": "Token/$ over GPU Clos",
+      "detail.metric2": "Token/$ over RailX",
+      "detail.metric3": "System scales evaluated",
+      "detail.abstractKicker": "Abstract",
+      "detail.abstractTitle": "Abstract",
+      "detail.abstract": "The efficiency of large language model (LLM) training at scale depends not only on training throughput but also on the infrastructure cost required to achieve it. At system scale, wafer-scale chips (WSCs) offer a promising path to simultaneously improve training throughput and reduce infrastructure cost through dense integration and high-bandwidth, switchless on-wafer fabrics. However, simply replacing graphics processing unit (GPU) nodes with WSCs leaves much of their Token/$ potential unrealized. We present Mesh-Rail, a Token/$-driven, bottom-up design for wafer-scale LLM training systems. Using fine-grained performance and WSC models, Mesh-Rail first develops the WSC compute architecture by balancing intra-wafer tensor parallelism (TP), compute-die size, memory capacity, die-to-die (D2D) bandwidth, and cost. It then proposes the inter-wafer network from the resulting off-wafer traffic. With most TP traffic localized within the wafer, Mesh-Rail employs a cost-efficient direct-connect scale-up topology while a 2D rail-only scale-out network supports data-parallel (DP) synchronization. Mesh-Rail further allocates the shared wafer-edge input/output (IO) bandwidth by balancing exposed communication time against marginal network cost. Across the evaluated LLM workloads and the three system scales, Mesh-Rail achieves average Token/$ gains of 2.77× over GPU Clos and 2.09× over RailX, the state-of-the-art wafer-scale system architecture.",
+      "detail.figuresKicker": "Key figures",
+      "detail.figuresTitle": "Key Figures",
+      "detail.figuresLead": "Selected figures from the paper, covering motivation, architecture design, and end-to-end evaluation.",
+      "detail.fig1.alt": "Bottom-up design flow from compute architecture to network architecture",
+      "detail.fig1.caption": "Bottom-up design process from compute architecture to network architecture for a Token/$-optimal wafer-scale system.",
+      "detail.fig2.alt": "Compute-die area and sensitivity study",
+      "detail.fig2.caption": "Smaller dies are not optimal because of compute-memory imbalance and higher integration and packaging cost; the figure also shows sensitivity to HBM stack size, assembly yield, and die yield.",
+      "detail.fig3.alt": "Mesh-Rail architecture overview",
+      "detail.fig3.caption": "Overview of the Mesh-Rail architecture: direct-connect scale-up within wafers and rail-only scale-out across wafers.",
+      "detail.fig4.alt": "TCO and Token/$ gains of different systems",
+      "detail.fig4.caption": "TCO and Token/$ of different systems, with a breakdown of Mesh-Rail's Token/$ gain over GPU Clos.",
+
       "footer.updated": "Last updated: December 2026",
       "footer.credit": "Created by Deerflow",
       "footer.toTop": "Back to top",
@@ -184,6 +213,35 @@
       "honor.item5": "清华大学-长鑫存储人才奖学金",
       "honor.item6": "北京市优秀毕业生",
 
+      "pub.meta9": "Qize Yang 等 · 第一作者",
+      "pub.detail": "延伸页",
+
+      "detail.metaTitle": "Mesh-Rail — HPCA 2027 | Qize Yang",
+      "detail.metaDescription": "HPCA 2027 论文《Towards Extreme Token/$ Optimized Training System, A Wafer-Scale Exploration》的延伸页，包含摘要与关键图。",
+      "detail.back": "返回论文列表",
+      "detail.firstAuthor": "第一作者",
+      "detail.title": "面向极致 Token/$ 优化的训练系统",
+      "detail.subtitle": "一项晶圆级探索",
+      "detail.authors": "Qize Yang 等 · 清华大学",
+      "detail.lead": "Mesh-Rail 是一种以 Token/$ 为驱动、自底向上的晶圆级 LLM 训练系统设计，覆盖计算架构、晶圆间网络与晶圆边缘 I/O 分配。",
+      "detail.metric1": "相对 GPU Clos 的 Token/$",
+      "detail.metric2": "相对 RailX 的 Token/$",
+      "detail.metric3": "评估的系统规模",
+      "detail.abstractKicker": "摘要",
+      "detail.abstractTitle": "摘要",
+      "detail.abstract": "大规模语言模型（LLM）训练的效率不仅取决于训练吞吐量，还取决于实现该吞吐量所需的基础设施成本。在系统尺度上，晶圆级芯片（WSC）凭借高密度集成以及高带宽、无交换的片上互连，为同时提升训练吞吐量和降低基础设施成本提供了一条有前景的路径。然而，简单地用 WSC 替换 GPU 节点，并不能充分释放其 Token/$ 潜力。我们提出 Mesh-Rail：一种以 Token/$ 为驱动、自底向上的晶圆级 LLM 训练系统设计。借助细粒度的性能模型与 WSC 模型，Mesh-Rail 首先通过平衡片内张量并行（TP）、计算芯粒尺寸、存储容量、芯粒间（D2D）带宽和成本，构建 WSC 计算架构；随后根据由此产生的片外流量设计晶圆间网络。由于大部分 TP 流量被限制在晶圆内部，Mesh-Rail 采用高成本效率的直连 scale-up 拓扑，并用二维 rail-only scale-out 网络支撑数据并行（DP）同步。Mesh-Rail 进一步在暴露通信时间与边际网络成本之间取得平衡，分配共享的晶圆边缘 I/O 带宽。在所评估的 LLM 负载和三种系统规模上，Mesh-Rail 相比 GPU Clos 平均获得 2.77× 的 Token/$ 增益，相比当前先进的晶圆级系统架构 RailX 平均获得 2.09× 的增益。",
+      "detail.figuresKicker": "关键图",
+      "detail.figuresTitle": "关键图",
+      "detail.figuresLead": "从论文中选取的关键图，涵盖研究动机、架构设计与端到端评估。",
+      "detail.fig1.alt": "从计算架构到网络架构的自底向上设计流程",
+      "detail.fig1.caption": "从计算架构到网络架构的自底向上设计流程，面向 Token/$ 最优的晶圆级系统。",
+      "detail.fig2.alt": "计算芯粒面积与敏感性分析",
+      "detail.fig2.caption": "更小的芯粒并非最优，原因是算存失衡以及更高的集成与封装成本；图中还展示了 HBM 堆叠容量、封装良率和芯粒良率的敏感性分析。",
+      "detail.fig3.alt": "Mesh-Rail 架构总览",
+      "detail.fig3.caption": "Mesh-Rail 架构总览：晶圆内采用直连 scale-up，晶圆间采用 rail-only scale-out。",
+      "detail.fig4.alt": "不同系统的 TCO 与 Token/$ 增益",
+      "detail.fig4.caption": "不同系统的 TCO 与 Token/$，以及 Mesh-Rail 相对 GPU Clos 的 Token/$ 增益分解。",
+
       "footer.updated": "最后更新：2026 年 12 月",
       "footer.credit": "由 Deerflow 创建",
       "footer.toTop": "返回顶部",
@@ -259,6 +317,10 @@
       element.setAttribute("title", translate(element.getAttribute("data-i18n-title")));
     });
 
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (element) {
+      element.setAttribute("alt", translate(element.getAttribute("data-i18n-alt")));
+    });
+
     if (brand) {
       brand.setAttribute("aria-label", translate("footer.toTop"));
     }
@@ -281,9 +343,17 @@
     updateThemeLabels();
     updateNavToggleLabel();
 
-    document.title = translate("meta.title");
+    var body = document.body;
+    var titleKey = body && body.getAttribute("data-page-title")
+      ? body.getAttribute("data-page-title")
+      : "meta.title";
+    var descriptionKey = body && body.getAttribute("data-page-description")
+      ? body.getAttribute("data-page-description")
+      : "meta.description";
+
+    document.title = translate(titleKey);
     if (metaDescription) {
-      metaDescription.setAttribute("content", translate("meta.description"));
+      metaDescription.setAttribute("content", translate(descriptionKey));
     }
 
     if (persist !== false) {
